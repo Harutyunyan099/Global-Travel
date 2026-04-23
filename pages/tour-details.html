@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Details — Global Travel Hub</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar nav-scrolled" style="position:relative;transform:none;">
+  <div class="container">
+    <div class="nav-content">
+      <a href="../index.html" class="logo">
+        <i class="fas fa-globe-americas"></i>
+        <span class="logo-text">Global</span><span class="logo-accent">Travel</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html"              id="navHome">Home</a></li>
+        <li><a href="../index.html#destinations" id="navDest">Destinations</a></li>
+        <li><a href="../index.html#tours"        id="navTours">Tours</a></li>
+        <li><a href="../index.html#packages"     id="navPkg">Packages</a></li>
+        <li><a href="../index.html#contact"      id="navContact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-primary" id="loginBtn" style="display:none;"><span id="loginText">Login</span></a>
+        <button class="icon-btn" id="userBtn" style="display:none;"><i class="fas fa-user"></i></button>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="td-hero" id="tourHero"></section>
+
+<section class="section" style="padding-top:2.5rem;">
+  <div class="container">
+    <div class="td-grid">
+      <div class="td-main">
+        <div class="td-card" id="tourInfoGrid"></div>
+        <div class="td-card" id="tourDescription"></div>
+        <div class="td-card" id="tourItinerary"></div>
+        <div class="td-card" id="tourIncluded"></div>
+        <div id="tourLaws" style="display:none;background:#fff;border-radius:1.5rem;padding:1.75rem;box-shadow:0 8px 32px rgba(26,35,50,.12);"></div>
+      </div>
+      <div>
+        <div class="glass-card bk-card" id="tourBooking"></div>
+        <div class="guide-card" id="tourGuide"></div>
+      </div>
+    </div>
+    <div style="margin-top:3.5rem;">
+      <h2 class="section-title" style="margin-bottom:1.75rem;" id="relatedTitle">Related Tours</h2>
+      <div class="related-grid" id="relatedTours"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo"><i class="fas fa-globe-americas"></i><span class="logo-text">Global</span><span class="logo-accent">Travel</span></div>
+        <p id="footerDesc">Discover the world with us.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 id="footerLinks">Quick Links</h4>
+        <ul>
+          <li><a href="../index.html"         id="fNavHome">Home</a></li>
+          <li><a href="../index.html#tours"   id="fNavTours">Tours</a></li>
+          <li><a href="../index.html#contact" id="fNavContact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Global Travel Hub. <span id="footerCopy">All rights reserved.</span></p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+<script src="../assets/js/tours-data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script>
+(async function() {
+  var T = {};
+  try { T = await fetch('../data/translations.json').then(function(r) { return r.json(); }); } catch(e) {}
+
+  function t(key) {
+    var lang = localStorage.getItem('gt_lang') || 'en';
+    var parts = key.split('.');
+    var v = T[lang];
+    for (var i = 0; i < parts.length; i++) { v = v && v[parts[i]]; }
+    return v || parts[parts.length - 1];
+  }
+
+  var navMap = {
+    navHome:'nav.home', navDest:'nav.destinations', navTours:'nav.tours',
+    navPkg:'nav.packages', navContact:'nav.contact', loginText:'nav.login',
+    footerDesc:'footer.description', footerLinks:'footer.quickLinks',
+    footerCopy:'footer.copyright', fNavHome:'nav.home',
+    fNavTours:'nav.tours', fNavContact:'nav.contact',
+    relatedTitle:'tourDetail.relatedTours'
+  };
+  for (var id in navMap) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = t(navMap[id]);
+  }
+
+  function stars(r) {
+    var h = '';
+    for (var i = 0; i < 5; i++) { h += '<i class="' + (i < Math.floor(r) ? 'fas' : 'far') + ' fa-star" style="color:#F59E0B"></i>'; }
+    return h;
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var tours  = window.allTours || [];
+  var tour   = tours.find(function(to) { return to.id === params.get('id'); });
+
+  if (!tour) {
+    document.body.innerHTML = '<div style="text-align:center;padding:10rem 2rem;font-family:sans-serif;"><h1>' + t('tourDetail.notFound') + '</h1><a href="../index.html" style="display:inline-flex;margin-top:1rem;padding:.75rem 2rem;background:#E76F51;color:#fff;border-radius:.6rem;font-weight:700;">' + t('tourDetail.backHome') + '</a></div>';
+    return;
+  }
+
+  document.title = tour.name + ' — Global Travel Hub';
+
+  document.getElementById('tourHero').innerHTML =
+    '<div class="td-hero-img" style="background-image:url(\'' + tour.image + '\')"></div>'
+    + '<div class="td-hero-ovl"></div>'
+    + '<div class="container td-hero-content">'
+    + '<div class="td-breadcrumb"><a href="../index.html">' + t('tourDetail.home') + '</a> / <a href="../index.html#tours">' + t('tourDetail.tours') + '</a> / <span>' + tour.name + '</span></div>'
+    + '<h1 class="td-title">' + tour.name + '</h1>'
+    + '<div class="td-meta">'
+    + '<span><i class="fas fa-map-marker-alt"></i> ' + tour.country + '</span>'
+    + '<span><i class="fas fa-calendar"></i> ' + tour.duration + ' ' + t('tourDetail.duration') + '</span>'
+    + '<span><i class="fas fa-star"></i> ' + tour.rating + ' (' + tour.reviews + ' ' + t('deals.reviews') + ')</span>'
+    + '<span><i class="fas fa-users"></i> ' + tour.groupSize + '</span>'
+    + '</div></div>';
+
+  document.getElementById('tourInfoGrid').innerHTML =
+    '<div class="info-grid">'
+    + '<div class="info-item"><i class="fas fa-clock"></i><div><strong>' + t('tourDetail.duration') + '</strong><p>' + tour.duration + ' ' + t('tours.days') + '</p></div></div>'
+    + '<div class="info-item"><i class="fas fa-users"></i><div><strong>' + t('tourDetail.groupSize') + '</strong><p>' + tour.groupSize + '</p></div></div>'
+    + '<div class="info-item"><i class="fas fa-language"></i><div><strong>' + t('tourDetail.languages') + '</strong><p>' + (tour.languages || []).join(', ') + '</p></div></div>'
+    + '<div class="info-item"><i class="fas fa-calendar-check"></i><div><strong>' + t('tourDetail.nextDate') + '</strong><p>' + (tour.nextDeparture || t('tourDetail.flexible')) + '</p></div></div>'
+    + '</div>';
+
+  var desc = '<h2>' + t('tourDetail.about') + '</h2><p>' + (tour.fullDescription || tour.description) + '</p>';
+  if (tour.highlights && tour.highlights.length) {
+    desc += '<h3>' + t('tourDetail.highlights') + '</h3><ul class="hl-list">' + tour.highlights.map(function(h) { return '<li><i class="fas fa-check-circle"></i>' + h + '</li>'; }).join('') + '</ul>';
+  }
+  document.getElementById('tourDescription').innerHTML = desc;
+
+  if (tour.itinerary && tour.itinerary.length) {
+    document.getElementById('tourItinerary').innerHTML =
+      '<h2>' + t('tourDetail.itinerary') + '</h2><div class="itin-list">' + tour.itinerary.map(function(d, i) {
+        return '<div class="itin-item"><div class="itin-day">' + (i+1) + '</div><div><h4>' + t('tourDetail.day') + ' ' + (i+1) + ': ' + d.title + '</h4><p>' + d.description + '</p></div></div>';
+      }).join('') + '</div>';
+  }
+
+  document.getElementById('tourIncluded').innerHTML =
+    '<h2>' + t('tourDetail.included') + '</h2><div class="inc-grid">'
+    + '<div class="inc-col"><h3><i class="fas fa-check-circle"></i> ' + t('tourDetail.incTitle') + '</h3><ul>' + (tour.included || []).map(function(x) { return '<li><i class="fas fa-check"></i>' + x + '</li>'; }).join('') + '</ul></div>'
+    + '<div class="inc-col"><h3><i class="fas fa-times-circle"></i> ' + t('tourDetail.notIncTitle') + '</h3><ul>' + (tour.notIncluded || []).map(function(x) { return '<li><i class="fas fa-times"></i>' + x + '</li>'; }).join('') + '</ul></div>'
+    + '</div>';
+
+  var laws = (window.countryLaws || {})[tour.country];
+  if (laws) {
+    var lawEl = document.getElementById('tourLaws');
+    lawEl.style.display = 'block';
+    lawEl.innerHTML =
+      '<h2 style="margin-bottom:.5rem;">' + laws.flag + ' ' + tour.country + ' — Laws &amp; Safety</h2>'
+      + '<p style="font-size:.88rem;color:#5a6b7a;margin-bottom:1.25rem;">Important rules every visitor must respect in <strong>' + tour.country + '</strong>.</p>'
+      + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.85rem;">'
+      + laws.laws.map(function(r) {
+          return '<div style="display:flex;gap:.75rem;align-items:flex-start;background:#f8fafc;border-radius:.75rem;padding:.9rem;">'
+            + '<span style="font-size:1.4rem;flex-shrink:0;">' + r.icon + '</span>'
+            + '<p style="font-size:.83rem;color:#3a4d5c;line-height:1.6;">' + r.text + '</p>'
+            + '</div>';
+        }).join('')
+      + '</div>'
+      + '<p style="margin-top:1rem;font-size:.78rem;color:#9aabb8;display:flex;align-items:center;gap:.4rem;"><i class="fas fa-info-circle" style="color:#2A9D8F"></i> Always check official government travel advisories before departure.</p>';
+  }
+
+  var orig = tour.originalPrice ? '<div class="orig-price">$' + tour.originalPrice + '</div>' : '';
+  var opts = [1,2,3,4,5].map(function(n) { return '<option>' + n + ' ' + t('hero.travelerCount') + '</option>'; }).join('');
+  document.getElementById('tourBooking').innerHTML =
+    '<div class="bk-price">' + orig + '<div class="price-tag" style="font-size:1.6rem;">$' + tour.price + '</div><div class="bk-price-lbl">' + t('tourDetail.perPerson') + '</div></div>'
+    + '<form class="bk-form" id="bookingForm">'
+    + '<div class="form-group"><label>' + t('tourDetail.checkIn') + '</label><input type="date" class="form-ctrl" required></div>'
+    + '<div class="form-group"><label>' + t('tourDetail.travelersLabel') + '</label><select class="form-ctrl">' + opts + '</select></div>'
+    + '<button type="submit" class="btn-primary btn-block"><i class="fas fa-calendar-check"></i> ' + t('tourDetail.bookTour') + '</button>'
+    + '</form>'
+    + '<div class="bk-info"><i class="fas fa-shield-alt"></i> ' + t('tourDetail.freeCancellation') + '</div>';
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert(t('alerts.bookingSuccess'));
+  });
+
+  if (tour.guide) {
+    document.getElementById('tourGuide').innerHTML =
+      '<h3>' + t('tourDetail.yourGuide') + '</h3>'
+      + '<div class="guide-wrap">'
+      + '<img class="guide-av" src="https://i.pravatar.cc/150?u=' + tour.guide.name + '" alt="' + tour.guide.name + '">'
+      + '<div class="guide-info"><h4>' + tour.guide.name + '</h4><p>' + tour.guide.bio + '</p><div class="guide-rating">' + stars(tour.guide.rating) + ' ' + tour.guide.rating + ' (' + tour.guide.tours + ' tours)</div></div>'
+      + '</div>';
+  }
+
+  var related = tours.filter(function(to) { return to.category === tour.category && to.id !== tour.id; }).slice(0, 3);
+  document.getElementById('relatedTours').innerHTML = related.map(function(to) {
+    return '<div class="card tour-card"><a href="tour-details.html?id=' + to.id + '" class="card-link">'
+      + '<div class="tour-img-wrap"><img src="' + to.image + '" alt="' + to.name + '" loading="lazy"><div class="tour-cat-badge">' + to.category + '</div></div>'
+      + '<div class="tour-body">'
+      + '<h3 class="tour-title">' + to.name + '</h3>'
+      + '<div class="tour-meta"><span><i class="fas fa-map-marker-alt"></i> ' + to.country + '</span><span><i class="fas fa-calendar"></i> ' + to.duration + ' ' + t('tours.days') + '</span><span><i class="fas fa-star"></i> ' + to.rating + '</span></div>'
+      + '<p class="tour-desc">' + to.description + '</p>'
+      + '<div class="tour-foot"><div class="price-tag">$' + to.price + '</div><span class="btn-primary btn-small">' + t('tourDetail.viewTour') + '</span></div>'
+      + '</div></a></div>';
+  }).join('');
+
+  var auth     = new AuthSystem();
+  var loginBtn = document.getElementById('loginBtn');
+  var userBtn  = document.getElementById('userBtn');
+  if (auth.isLoggedIn()) {
+    if (loginBtn) loginBtn.style.display = 'none';
+    if (userBtn)  { userBtn.style.display = 'flex'; userBtn.addEventListener('click', function() { window.location.href = 'profile.html'; }); }
+  } else {
+    if (loginBtn) loginBtn.style.display = 'inline-flex';
+  }
+
+  var scrollTop = document.getElementById('scrollTop');
+  scrollTop.addEventListener('click', function() { window.scrollTo({ top:0, behavior:'smooth' }); });
+  window.addEventListener('scroll', function() { scrollTop.classList.toggle('visible', window.scrollY > 500); });
+
+  var toggle  = document.getElementById('mobileToggle');
+  var navMenu = document.getElementById('navMenu');
+  if (toggle && navMenu) {
+    toggle.addEventListener('click', function() {
+      var open = navMenu.classList.toggle('open');
+      var icon = toggle.querySelector('i');
+      if (icon) icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+    });
+  }
+})();
+</script>
+</body>
+</html>

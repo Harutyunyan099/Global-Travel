@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Global Travel Hub</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar nav-scrolled" style="position:relative;transform:none;">
+  <div class="container">
+    <div class="nav-content">
+      <a href="../index.html" class="logo">
+        <i class="fas fa-globe-americas"></i>
+        <span class="logo-text">Global</span><span class="logo-accent">Travel</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html"              id="navHome">Home</a></li>
+        <li><a href="../index.html#destinations" id="navDest">Destinations</a></li>
+        <li><a href="../index.html#tours"        id="navTours">Tours</a></li>
+        <li><a href="../index.html#contact"      id="navContact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-primary" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> <span id="logoutText">Logout</span>
+        </button>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="profile-wrap">
+  <div class="container">
+    <div class="profile-grid">
+      <div>
+        <div class="profile-card" id="profileCard"></div>
+        <div class="profile-menu">
+          <div class="pmenu-item active" data-tab="bookings"><i class="fas fa-suitcase"></i> <span id="tabBookings">My Bookings</span></div>
+          <div class="pmenu-item"        data-tab="favorites"><i class="fas fa-heart"></i> <span id="tabFavorites">Favorites</span></div>
+          <div class="pmenu-item"        data-tab="settings"><i class="fas fa-cog"></i> <span id="tabSettings">Settings</span></div>
+        </div>
+      </div>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2026 Global Travel Hub. <span id="footerCopy">All rights reserved.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/tours-data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script>
+var auth    = new AuthSystem();
+var T       = {};
+var user    = null;
+var content = null;
+var toast   = makeToast();
+
+async function init() {
+  user = auth.getCurrentUser();
+  if (!user) { window.location.href = 'login.html'; return; }
+  content = document.getElementById('profileContent');
+  try { T = await fetch('../data/translations.json').then(function(r) { return r.json(); }); } catch(e) {}
+  applyLang();
+  bindMenu();
+  bindLogout();
+  bindMobile();
+  renderCard();
+  showTab('bookings');
+}
+
+function t(key) {
+  var lang = localStorage.getItem('gt_lang') || 'en';
+  var parts = key.split('.');
+  var v = T[lang];
+  for (var i = 0; i < parts.length; i++) { v = v && v[parts[i]]; }
+  return v || parts[parts.length - 1];
+}
+
+function applyLang() {
+  var map = {
+    navHome:'nav.home', navDest:'nav.destinations', navTours:'nav.tours',
+    navContact:'nav.contact', logoutText:'nav.logout',
+    tabBookings:'profile.bookings', tabFavorites:'profile.favorites',
+    tabSettings:'profile.settings', footerCopy:'footer.copyright'
+  };
+  for (var id in map) { var el = document.getElementById(id); if (el) el.textContent = t(map[id]); }
+}
+
+function renderCard() {
+  var u = user;
+  document.getElementById('profileCard').innerHTML =
+    '<div class="profile-av"><img src="https://i.pravatar.cc/150?u=' + u.email + '" alt="Avatar"></div>'
+    + '<h3>' + u.firstName + ' ' + u.lastName + '</h3>'
+    + '<p>' + u.email + '</p>'
+    + '<div class="profile-stats">'
+    + '<div class="stat-item"><strong>' + (u.bookings || []).length + '</strong><span>' + t('profile.bookingsCount') + '</span></div>'
+    + '<div class="stat-item"><strong>' + (u.countriesVisited || 0) + '</strong><span>' + t('profile.countries') + '</span></div>'
+    + '<div class="stat-item"><strong>' + (u.reviews || 0) + '</strong><span>' + t('profile.reviewsCount') + '</span></div>'
+    + '</div>';
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.pmenu-item').forEach(function(m) { m.classList.remove('active'); });
+  var active = document.querySelector('[data-tab="' + tab + '"]');
+  if (active) active.classList.add('active');
+  if (tab === 'bookings')  renderBookings();
+  if (tab === 'favorites') renderFavorites();
+  if (tab === 'settings')  renderSettings();
+}
+
+function renderBookings() {
+  var bks    = user.bookings || [];
+  var header = '<div class="p-header"><h2><i class="fas fa-suitcase"></i> ' + t('profile.bookings') + '</h2><p>' + t('profile.bookingsDesc') + '</p></div>';
+  if (!bks.length) {
+    content.innerHTML = header + '<div class="empty-state"><i class="fas fa-suitcase-rolling"></i><p>' + t('profile.noBookings') + '</p><a href="../index.html#tours" class="btn-primary">' + t('profile.exploreTours') + '</a></div>';
+    return;
+  }
+  content.innerHTML = header + '<div class="bookings-grid">' + bks.map(function(b) {
+    return '<div class="booking-card">'
+      + '<div class="bk-img"><img src="' + b.image + '" alt="' + b.name + '"></div>'
+      + '<div class="bk-details">'
+      + '<h3>' + b.name + '</h3>'
+      + '<p><i class="fas fa-calendar"></i> ' + b.date + '</p>'
+      + '<p><i class="fas fa-users"></i> ' + b.travelers + ' travelers</p>'
+      + '<span class="bk-status st-' + b.status + '">' + b.status + '</span>'
+      + '</div></div>';
+  }).join('') + '</div>';
+}
+
+function renderFavorites() {
+  var favIds = user.favorites || [];
+  var header = '<div class="p-header"><h2><i class="fas fa-heart"></i> ' + t('profile.favorites') + '</h2><p>' + t('profile.favoritesDesc') + '</p></div>';
+  var all    = window.allTours || [];
+  var favs   = favIds.map(function(id) { return all.find(function(t) { return t.id === id; }); }).filter(Boolean);
+  if (!favs.length) {
+    content.innerHTML = header + '<div class="empty-state"><i class="fas fa-heart"></i><p>' + t('profile.noFavorites') + '</p><a href="../index.html#tours" class="btn-primary">' + t('profile.browseTours') + '</a></div>';
+    return;
+  }
+  content.innerHTML = header + '<div class="bookings-grid">' + favs.map(function(tour) {
+    return '<div class="booking-card">'
+      + '<div class="bk-img"><img src="' + tour.image + '" alt="' + tour.name + '"></div>'
+      + '<div class="bk-details">'
+      + '<h3>' + tour.name + '</h3>'
+      + '<p><i class="fas fa-map-marker-alt"></i> ' + tour.country + '</p>'
+      + '<p><i class="fas fa-clock"></i> ' + tour.duration + ' days</p>'
+      + '<a href="tour-details.html?id=' + tour.id + '" class="btn-primary btn-small" style="margin-top:.5rem;display:inline-flex;">View Tour</a>'
+      + '</div></div>';
+  }).join('') + '</div>';
+}
+
+function renderSettings() {
+  var u = user;
+  content.innerHTML =
+    '<div class="p-header"><h2><i class="fas fa-cog"></i> ' + t('profile.settings') + '</h2><p>' + t('profile.settingsDesc') + '</p></div>'
+    + '<div class="settings-form">'
+    + '<form id="settingsForm">'
+    + '<div class="form-row" style="margin-bottom:1rem;">'
+    + '<div class="form-group"><label>' + t('profile.firstName') + '</label><input type="text" id="setFn" value="' + u.firstName + '" class="form-ctrl"></div>'
+    + '<div class="form-group"><label>' + t('profile.lastName') + '</label><input type="text" id="setLn" value="' + u.lastName + '" class="form-ctrl"></div>'
+    + '</div>'
+    + '<div class="form-group" style="margin-bottom:1rem;"><label>' + t('profile.emailLabel') + '</label><input type="email" value="' + u.email + '" class="form-ctrl" disabled></div>'
+    + '<div class="form-group" style="margin-bottom:1.5rem;"><label>' + t('profile.phoneLabel') + '</label><input type="tel" id="setPh" value="' + (u.phone || '') + '" class="form-ctrl"></div>'
+    + '<button type="submit" class="btn-primary"><i class="fas fa-save"></i> ' + t('profile.saveChanges') + '</button>'
+    + '</form></div>';
+
+  document.getElementById('settingsForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    user.firstName = document.getElementById('setFn').value.trim();
+    user.lastName  = document.getElementById('setLn').value.trim();
+    user.phone     = document.getElementById('setPh').value.trim();
+    auth.updateUser(user);
+    renderCard();
+    toast(t('profile.profileUpdated'), 'success');
+  });
+}
+
+function bindMenu() {
+  document.querySelectorAll('.pmenu-item').forEach(function(item) {
+    item.addEventListener('click', function() { showTab(item.dataset.tab); });
+  });
+}
+
+function bindLogout() {
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    auth.logout();
+    window.location.href = '../index.html';
+  });
+}
+
+function bindMobile() {
+  var toggle = document.getElementById('mobileToggle');
+  var menu   = document.getElementById('navMenu');
+  if (!toggle || !menu) return;
+  toggle.addEventListener('click', function() {
+    var open = menu.classList.toggle('open');
+    var icon = toggle.querySelector('i');
+    if (icon) icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+  });
+}
+
+function makeToast() {
+  var wrap = document.createElement('div');
+  wrap.className = 'toast-wrap';
+  document.body.appendChild(wrap);
+  return function(msg, type) {
+    var colors = { success:'#2A9D8F', error:'#E76F51', info:'#264653' };
+    var icons  = { success:'fa-check-circle', error:'fa-exclamation-circle', info:'fa-info-circle' };
+    var el = document.createElement('div');
+    el.className = 'toast-item';
+    el.style.background = colors[type] || colors.info;
+    el.innerHTML = '<i class="fas ' + (icons[type] || icons.info) + '"></i><span>' + msg + '</span>';
+    wrap.appendChild(el);
+    setTimeout(function() { el.classList.add('show'); }, 10);
+    setTimeout(function() { el.classList.remove('show'); setTimeout(function() { el.remove(); }, 400); }, 3500);
+  };
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

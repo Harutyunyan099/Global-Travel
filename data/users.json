@@ -1,0 +1,29 @@
+[
+    {
+        "id": "u1",
+        "firstName": "Anna",
+        "lastName": "Smith",
+        "email": "anna@demo.com",
+        "password": "123456",
+        "phone": "+1 555 100 2000",
+        "countriesVisited": 12,
+        "reviews": 8,
+        "bookings": [
+            { "id": "b1", "name": "Paris Romance",  "image": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80", "date": "2026-05-15", "travelers": 2, "status": "confirmed" },
+            { "id": "b2", "name": "Bali Paradise",   "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80", "date": "2026-08-20", "travelers": 1, "status": "pending"   }
+        ],
+        "favorites": ["1","4","6"]
+    },
+    {
+        "id": "u2",
+        "firstName": "James",
+        "lastName": "Brown",
+        "email": "james@demo.com",
+        "password": "123456",
+        "phone": "+1 555 200 3000",
+        "countriesVisited": 5,
+        "reviews": 3,
+        "bookings": [],
+        "favorites": []
+    }
+]

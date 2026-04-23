@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Travel Hub — Your Dream Journey Awaits</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-content">
+      <a href="index.html" class="logo">
+        <i class="fas fa-globe-americas"></i>
+        <span class="logo-text">Global</span><span class="logo-accent">Travel</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home"         data-i18n="nav.home">Home</a></li>
+        <li><a href="#destinations" data-i18n="nav.destinations">Destinations</a></li>
+        <li><a href="#hotels">Hotels</a></li>
+        <li><a href="#tours"        data-i18n="nav.tours">Tours</a></li>
+        <li><a href="#packages"     data-i18n="nav.packages">Packages</a></li>
+        <li><a href="#contact"      data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-dd">
+          <button class="lang-btn" id="langBtn">
+            <i class="fas fa-globe"></i>
+            <span id="currentLang">EN</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <button data-lang="en"><img src="https://flagcdn.com/24x18/gb.png" alt="EN"> English</button>
+            <button data-lang="ru"><img src="https://flagcdn.com/24x18/ru.png" alt="RU"> Русский</button>
+            <button data-lang="am"><img src="https://flagcdn.com/24x18/am.png" alt="AM"> Հայերեն</button>
+          </div>
+        </div>
+        <button class="icon-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+        <button class="icon-btn" id="favoritesBtn"><i class="fas fa-heart"></i></button>
+        <button class="icon-btn" id="userBtn" style="display:none"><i class="fas fa-user"></i></button>
+        <a href="pages/login.html" class="btn-primary" id="loginBtn" data-i18n="nav.login">Login</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-slider" id="heroSlider"></div>
+  <button class="slider-btn prev-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button class="slider-btn next-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+  <div class="slider-dots" id="sliderDots"></div>
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span data-i18n="hero.title">Discover Your Perfect</span><br>
+        <span class="text-accent" data-i18n="hero.titleAccent">Journey</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">
+        Explore breathtaking destinations around the world with our curated travel experiences
+      </p>
+      <div class="search-form glass-card">
+        <form id="searchForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label data-i18n="hero.from">From</label>
+              <div class="input-wrap">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" data-i18n-placeholder="hero.fromPlaceholder" placeholder="Your city">
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="hero.to">To</label>
+              <div class="input-wrap">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" data-i18n-placeholder="hero.toPlaceholder" placeholder="Destination">
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="hero.date">Date</label>
+              <div class="input-wrap">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="date">
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="hero.travelers">Travelers</label>
+              <div class="input-wrap">
+                <i class="fas fa-users"></i>
+                <select id="travelersSelect"></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+                <i class="fas fa-search"></i>
+                <span data-i18n="hero.search">Search</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="deals">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge"><i class="fas fa-fire"></i> <span data-i18n="deals.badge">Limited Time Offer</span></div>
+      <h2 class="section-title" data-i18n="deals.title">Hot Deals</h2>
+      <p class="section-subtitle" data-i18n="deals.subtitle">Exclusive discounts on our most popular tours</p>
+      <div class="countdown">
+        <div class="countdown-item"><div class="cdown-num" id="hours">23</div><div class="cdown-lbl" data-i18n="deals.hours">Hours</div></div>
+        <div class="countdown-item"><div class="cdown-num" id="minutes">59</div><div class="cdown-lbl" data-i18n="deals.minutes">Minutes</div></div>
+        <div class="countdown-item"><div class="cdown-num" id="seconds">45</div><div class="cdown-lbl" data-i18n="deals.seconds">Seconds</div></div>
+      </div>
+    </div>
+    <div class="deals-grid" id="dealsGrid"></div>
+  </div>
+</section>
+
+<section class="section bg-white" id="destinations">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="destinations.title">Popular Destinations</h2>
+      <p class="section-subtitle" data-i18n="destinations.subtitle">Discover the world's most amazing places</p>
+    </div>
+    <div id="destinationsGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="tours">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="tours.title">Explore Tours</h2>
+      <p class="section-subtitle" data-i18n="tours.subtitle">Find your perfect adventure</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all"       data-i18n="tours.all">All Tours</button>
+      <button class="filter-btn"        data-filter="Cultural"  data-i18n="tours.cultural">Cultural</button>
+      <button class="filter-btn"        data-filter="Adventure" data-i18n="tours.adventure">Adventure</button>
+      <button class="filter-btn"        data-filter="Beach"     data-i18n="tours.beach">Beach</button>
+      <button class="filter-btn"        data-filter="Nature"    data-i18n="tours.nature">Nature</button>
+      <button class="filter-btn"        data-filter="Luxury"    data-i18n="tours.luxury">Luxury</button>
+    </div>
+    <div id="toursGrid"></div>
+    <div class="load-more-wrapper">
+      <button class="btn-primary btn-large" id="loadMoreBtn" data-i18n="tours.loadMore">Load More Tours</button>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" id="packages">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge badge-teal"><i class="fas fa-box-open"></i> <span data-i18n="packages.badge">All-Inclusive Packages</span></div>
+      <h2 class="section-title" data-i18n="packages.title">Tour Packages</h2>
+      <p class="section-subtitle" data-i18n="packages.subtitle">Complete travel packages with everything included</p>
+    </div>
+    <div class="packages-grid" id="packagesGrid"></div>
+  </div>
+</section>
+
+<section class="section calculator-section" id="calculator">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge badge-teal"><i class="fas fa-calculator"></i> <span data-i18n="calculator.badge">Plan Your Budget</span></div>
+      <h2 class="section-title" data-i18n="calculator.title">Budget Calculator</h2>
+      <p class="section-subtitle" data-i18n="calculator.subtitle">Estimate the cost of your dream trip</p>
+    </div>
+    <div class="contact-grid">
+      <div class="glass-card" style="padding:2rem;">
+        <form id="calculatorForm">
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label data-i18n="calculator.days">Number of Days</label>
+            <input type="number" id="calcDays" value="5" min="1" max="60" required>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label data-i18n="calculator.stars">Hotel Stars</label>
+            <select id="calcStars">
+              <option value="3">3 Stars</option>
+              <option value="4" selected>4 Stars</option>
+              <option value="5">5 Stars</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label data-i18n="calculator.travelers">Travelers</label>
+            <input type="number" id="calcTravelers" value="2" min="1" max="20" required>
+          </div>
+          <button type="submit" class="btn-primary btn-block">
+            <i class="fas fa-calculator"></i>
+            <span data-i18n="calculator.calculate">Calculate</span>
+          </button>
+        </form>
+      </div>
+      <div class="glass-card" id="calculatorResult" style="display:none;padding:2rem;">
+        <h3 style="font-size:1.25rem;color:var(--dark);margin-bottom:1.5rem;" data-i18n="calculator.resultTitle">Estimated Budget</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid #eee;"><span data-i18n="calculator.accommodation">Accommodation</span><strong id="resultAccommodation">$0</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid #eee;"><span data-i18n="calculator.food">Food &amp; Dining</span><strong id="resultFood">$0</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid #eee;"><span data-i18n="calculator.transport">Transport</span><strong id="resultTransport">$0</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid #eee;"><span data-i18n="calculator.activities">Activities</span><strong id="resultActivities">$0</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:1rem 0;font-size:1.25rem;border-top:3px solid var(--orange);"><span data-i18n="calculator.total">Total Estimate</span><strong id="resultTotal" style="color:var(--orange);">$0</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="reviews.title">What Our Travelers Say</h2>
+      <p class="section-subtitle" data-i18n="reviews.subtitle">Real experiences from real travelers</p>
+    </div>
+    <div class="reviews-slider" id="reviewsSlider"></div>
+  </div>
+</section>
+
+<section class="section bg-white" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
+      <p class="section-subtitle" data-i18n="contact.subtitle">Ready to plan your dream vacation?</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form glass-card">
+        <form id="contactForm">
+          <div class="form-group" style="margin-bottom:1rem;"><label data-i18n="contact.name">Full Name</label><input type="text" required></div>
+          <div class="form-group" style="margin-bottom:1rem;"><label data-i18n="contact.phone">Phone</label><input type="tel" required></div>
+          <div class="form-group" style="margin-bottom:1rem;"><label data-i18n="contact.email">Email</label><input type="email" required></div>
+          <div class="form-group" style="margin-bottom:1rem;"><label data-i18n="contact.destination">Destination</label><input type="text" required></div>
+          <div class="form-group" style="margin-bottom:1.5rem;"><label data-i18n="contact.message">Message</label><textarea rows="4" required></textarea></div>
+          <button type="submit" class="btn-primary btn-block">
+            <i class="fas fa-paper-plane"></i>
+            <span data-i18n="contact.send">Send Request</span>
+          </button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <div class="ci-card"><i class="fas fa-phone-alt"></i><div><h3>Phone</h3><p>+1 (555) 123-4567</p></div></div>
+        <div class="ci-card"><i class="fas fa-envelope"></i><div><h3>Email</h3><p>info@globaltravel.com</p></div></div>
+        <div class="ci-card"><i class="fab fa-whatsapp"></i><div><h3>WhatsApp</h3><p>+1 (555) 123-4567</p></div></div>
+        <div class="ci-card"><i class="fab fa-telegram"></i><div><h3>Telegram</h3><p>@globaltravel</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-content">
+      <i class="fas fa-envelope-open-text nl-icon"></i>
+      <h2 data-i18n="newsletter.title">Get The Best Deals</h2>
+      <p data-i18n="newsletter.subtitle">Subscribe and be the first to know about special offers</p>
+      <form class="nl-form" id="newsletterForm">
+        <input type="email" data-i18n-placeholder="newsletter.placeholder" placeholder="Your email address" required>
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-check"></i>
+          <span data-i18n="newsletter.subscribe">Subscribe</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo"><i class="fas fa-globe-americas"></i><span class="logo-text">Global</span><span class="logo-accent">Travel</span></div>
+        <p data-i18n="footer.description">Discover the world with us. We create unforgettable travel experiences.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+        <ul>
+          <li><a href="#home"         data-i18n="nav.home">Home</a></li>
+          <li><a href="#destinations" data-i18n="nav.destinations">Destinations</a></li>
+          <li><a href="#hotels">Hotels</a></li>
+          <li><a href="#tours"        data-i18n="nav.tours">Tours</a></li>
+          <li><a href="#packages"     data-i18n="nav.packages">Packages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.information">Information</h4>
+        <ul>
+          <li><a href="#" data-i18n="footer.aboutUs">About Us</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#" data-i18n="footer.faq">FAQ</a></li>
+          <li><a href="#" data-i18n="footer.blog">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.legal">Legal</h4>
+        <ul>
+          <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+          <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+          <li><a href="#" data-i18n="footer.cookies">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Global Travel Hub. <span data-i18n="footer.copyright">All rights reserved.</span></p>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-btn"   id="chatBtn"><i class="fas fa-comments"></i></button>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+<script src="assets/js/tours-data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+{
+  "en": {
+    "nav": {
+      "home": "Home", "destinations": "Destinations", "hotels": "Hotels", "tours": "Tours",
+      "deals": "Deals", "packages": "Packages", "contact": "Contact",
+      "bookNow": "Book Now", "login": "Login", "logout": "Logout", "profile": "My Profile"
+    },
+    "hero": {
+      "title": "Discover Your Perfect", "titleAccent": "Journey",
+      "subtitle": "Explore breathtaking destinations around the world with our curated travel experiences",
+      "search": "Search", "from": "From", "to": "To", "date": "Date", "travelers": "Travelers",
+      "travelerCount": "traveler", "travelersCount": "travelers",
+      "fromPlaceholder": "Your city", "toPlaceholder": "Destination"
+    },
+    "deals": {
+      "badge": "Limited Time Offer", "title": "Hot Deals",
+      "subtitle": "Exclusive discounts on our most popular tours",
+      "hours": "Hours", "minutes": "Minutes", "seconds": "Seconds",
+      "reviews": "reviews", "bookNow": "Book Now"
+    },
+    "destinations": {
+      "title": "Popular Destinations",
+      "subtitle": "Discover the world's most amazing places",
+      "from": "From", "explore": "Explore"
+    },
+    "tours": {
+      "title": "Explore Tours", "subtitle": "Find your perfect adventure",
+      "all": "All Tours", "cultural": "Cultural", "adventure": "Adventure",
+      "beach": "Beach", "nature": "Nature", "luxury": "Luxury",
+      "days": "days", "bookNow": "Book Now", "loadMore": "Load More Tours"
+    },
+    "packages": {
+      "badge": "All-Inclusive Packages", "title": "Tour Packages",
+      "subtitle": "Complete travel packages with everything included",
+      "bookPackage": "Book Package", "days": "Days"
+    },
+    "calculator": {
+      "badge": "Plan Your Budget", "title": "Budget Calculator",
+      "subtitle": "Estimate the cost of your dream trip",
+      "days": "Number of Days", "stars": "Hotel Stars", "travelers": "Travelers",
+      "calculate": "Calculate", "resultTitle": "Estimated Budget",
+      "accommodation": "Accommodation", "food": "Food & Dining",
+      "transport": "Transport", "activities": "Activities", "total": "Total Estimate",
+      "stars3": "3 Stars", "stars4": "4 Stars", "stars5": "5 Stars"
+    },
+    "reviews": {
+      "title": "What Our Travelers Say", "subtitle": "Real experiences from real travelers"
+    },
+    "contact": {
+      "title": "Get In Touch", "subtitle": "Ready to plan your dream vacation?",
+      "name": "Full Name", "phone": "Phone", "email": "Email",
+      "destination": "Destination", "message": "Message", "send": "Send Request"
+    },
+    "newsletter": {
+      "title": "Get The Best Deals",
+      "subtitle": "Subscribe to our newsletter and be the first to know about special offers",
+      "placeholder": "Your email address", "subscribe": "Subscribe"
+    },
+    "footer": {
+      "description": "Discover the world with us. We create unforgettable travel experiences.",
+      "quickLinks": "Quick Links", "information": "Information", "legal": "Legal",
+      "aboutUs": "About Us", "faq": "FAQ", "blog": "Blog",
+      "privacy": "Privacy Policy", "terms": "Terms of Service",
+      "cookies": "Cookies", "copyright": "All rights reserved."
+    },
+    "chat": "Live Chat will be available soon!",
+    "alerts": {
+      "searchProcessed": "Search is being processed. Thank you!",
+      "thankYouContact": "Thank you! We will contact you shortly.",
+      "thankYouSubscribe": "Thank you for subscribing!",
+      "bookingSuccess": "Booking request sent! We will contact you shortly."
+    },
+    "profile": {
+      "bookings": "My Bookings", "bookingsDesc": "Manage your travel bookings",
+      "favorites": "Favorites", "favoritesDesc": "Your saved tours",
+      "settings": "Settings", "settingsDesc": "Update your profile information",
+      "noBookings": "You have no bookings yet. Start exploring and book your dream trip!",
+      "noFavorites": "You haven't saved any tours yet. Browse our tours and save your favorites!",
+      "exploreTours": "Explore Tours", "browseTours": "Browse Tours",
+      "firstName": "First Name", "lastName": "Last Name",
+      "emailLabel": "Email", "phoneLabel": "Phone",
+      "saveChanges": "Save Changes", "profileUpdated": "Profile updated successfully!",
+      "bookingsCount": "Bookings", "countries": "Countries", "reviewsCount": "Reviews"
+    },
+    "auth": {
+      "loginTitle": "Sign In", "loginSubtitle": "Enter your credentials to continue",
+      "emailLabel": "Email Address", "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password", "passwordPlaceholder": "Enter your password",
+      "rememberMe": "Remember me", "forgotPassword": "Forgot password?",
+      "signIn": "Sign In", "orContinue": "or continue with",
+      "noAccount": "Don't have an account?", "signUp": "Sign Up",
+      "registerTitle": "Create Account", "registerSubtitle": "Fill in your details to get started",
+      "firstNameLabel": "First Name", "firstNamePlaceholder": "John",
+      "lastNameLabel": "Last Name", "lastNamePlaceholder": "Doe",
+      "phoneLabel": "Phone Number", "phonePlaceholder": "+1 (555) 000-0000",
+      "createPasswordLabel": "Password", "createPasswordPlaceholder": "Create a password",
+      "confirmPasswordLabel": "Confirm Password", "confirmPasswordPlaceholder": "Confirm your password",
+      "agreeTerms": "I agree to the", "termsLink": "Terms of Service",
+      "createAccount": "Create Account", "haveAccount": "Already have an account?",
+      "signInLink": "Sign In", "passwordMismatch": "Passwords do not match.",
+      "emailExists": "Email already registered.", "invalidCredentials": "Invalid email or password.",
+      "socialSoon": "Social login coming soon!"
+    },
+    "tourDetail": {
+      "home": "Home", "tours": "Tours", "duration": "Duration",
+      "groupSize": "Group Size", "languages": "Languages",
+      "nextDate": "Next Date", "flexible": "Flexible",
+      "about": "About This Tour", "highlights": "Highlights",
+      "itinerary": "Tour Itinerary", "day": "Day",
+      "included": "What's Included", "incTitle": "Included", "notIncTitle": "Not Included",
+      "perPerson": "per person", "checkIn": "Check-in Date", "travelersLabel": "Travelers",
+      "bookTour": "Book This Tour",
+      "freeCancellation": "Free cancellation up to 48 hours before departure",
+      "yourGuide": "Your Guide", "relatedTours": "Related Tours",
+      "viewTour": "View Tour", "notFound": "Tour not found", "backHome": "Back to Home"
+    }
+  },
+  "ru": {
+    "nav": {
+      "home": "Главная", "destinations": "Направления", "hotels": "Отели", "tours": "Туры",
+      "deals": "Предложения", "packages": "Пакеты", "contact": "Контакт",
+      "bookNow": "Забронировать", "login": "Войти", "logout": "Выйти", "profile": "Мой Профиль"
+    },
+    "hero": {
+      "title": "Откройте Ваше Идеальное", "titleAccent": "Путешествие",
+      "subtitle": "Исследуйте захватывающие направления по всему миру с нашими туристическими впечатлениями",
+      "search": "Искать", "from": "Откуда", "to": "Куда", "date": "Дата", "travelers": "Путешественники",
+      "travelerCount": "путешественник", "travelersCount": "путешественников",
+      "fromPlaceholder": "Ваш город", "toPlaceholder": "Направление"
+    },
+    "deals": {
+      "badge": "Ограниченное предложение", "title": "Горячие предложения",
+      "subtitle": "Эксклюзивные скидки на наши самые популярные туры",
+      "hours": "Часов", "minutes": "Минут", "seconds": "Секунд",
+      "reviews": "отзывов", "bookNow": "Забронировать"
+    },
+    "destinations": {
+      "title": "Популярные направления",
+      "subtitle": "Откройте для себя самые удивительные места в мире",
+      "from": "От", "explore": "Исследовать"
+    },
+    "tours": {
+      "title": "Исследуйте туры", "subtitle": "Найдите своё идеальное приключение",
+      "all": "Все туры", "cultural": "Культурные", "adventure": "Приключения",
+      "beach": "Пляж", "nature": "Природа", "luxury": "Люкс",
+      "days": "дней", "bookNow": "Забронировать", "loadMore": "Загрузить ещё"
+    },
+    "packages": {
+      "badge": "Пакеты всё включено", "title": "Туристические пакеты",
+      "subtitle": "Полные туристические пакеты со всем включённым",
+      "bookPackage": "Забронировать пакет", "days": "Дней"
+    },
+    "calculator": {
+      "badge": "Планируйте бюджет", "title": "Калькулятор бюджета",
+      "subtitle": "Оцените стоимость вашей поездки",
+      "days": "Количество дней", "stars": "Звёзды отеля", "travelers": "Путешественники",
+      "calculate": "Рассчитать", "resultTitle": "Примерный бюджет",
+      "accommodation": "Проживание", "food": "Еда и питание",
+      "transport": "Транспорт", "activities": "Активности", "total": "Итого",
+      "stars3": "3 звезды", "stars4": "4 звезды", "stars5": "5 звёзд"
+    },
+    "reviews": {
+      "title": "Что говорят путешественники", "subtitle": "Реальный опыт от реальных путешественников"
+    },
+    "contact": {
+      "title": "Свяжитесь с нами", "subtitle": "Готовы спланировать отпуск мечты?",
+      "name": "Полное имя", "phone": "Телефон", "email": "Email",
+      "destination": "Направление", "message": "Сообщение", "send": "Отправить запрос"
+    },
+    "newsletter": {
+      "title": "Получайте лучшие предложения",
+      "subtitle": "Подпишитесь и узнавайте первыми о специальных предложениях",
+      "placeholder": "Ваш email адрес", "subscribe": "Подписаться"
+    },
+    "footer": {
+      "description": "Откройте для себя мир вместе с нами. Мы создаём незабываемые путешествия.",
+      "quickLinks": "Быстрые ссылки", "information": "Информация", "legal": "Юридическая",
+      "aboutUs": "О нас", "faq": "Вопросы и ответы", "blog": "Блог",
+      "privacy": "Конфиденциальность", "terms": "Условия использования",
+      "cookies": "Куки", "copyright": "Все права защищены."
+    },
+    "chat": "Онлайн-чат скоро будет доступен!",
+    "alerts": {
+      "searchProcessed": "Поиск обрабатывается. Спасибо!",
+      "thankYouContact": "Спасибо! Мы свяжемся с вами в ближайшее время.",
+      "thankYouSubscribe": "Спасибо за подписку!",
+      "bookingSuccess": "Запрос на бронирование отправлен! Мы скоро свяжемся с вами."
+    },
+    "profile": {
+      "bookings": "Мои бронирования", "bookingsDesc": "Управляйте своими бронированиями",
+      "favorites": "Избранное", "favoritesDesc": "Ваши сохранённые туры",
+      "settings": "Настройки", "settingsDesc": "Обновите информацию профиля",
+      "noBookings": "У вас ещё нет бронирований. Начните исследовать!",
+      "noFavorites": "Вы ещё не сохранили туры. Просмотрите наши туры!",
+      "exploreTours": "Исследовать туры", "browseTours": "Просмотреть туры",
+      "firstName": "Имя", "lastName": "Фамилия",
+      "emailLabel": "Email", "phoneLabel": "Телефон",
+      "saveChanges": "Сохранить изменения", "profileUpdated": "Профиль успешно обновлён!",
+      "bookingsCount": "Бронирований", "countries": "Стран", "reviewsCount": "Отзывов"
+    },
+    "auth": {
+      "loginTitle": "Войти", "loginSubtitle": "Введите данные для входа",
+      "emailLabel": "Email адрес", "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Пароль", "passwordPlaceholder": "Введите пароль",
+      "rememberMe": "Запомнить меня", "forgotPassword": "Забыли пароль?",
+      "signIn": "Войти", "orContinue": "или войдите через",
+      "noAccount": "Нет аккаунта?", "signUp": "Зарегистрироваться",
+      "registerTitle": "Создать аккаунт", "registerSubtitle": "Заполните данные для начала",
+      "firstNameLabel": "Имя", "firstNamePlaceholder": "Иван",
+      "lastNameLabel": "Фамилия", "lastNamePlaceholder": "Иванов",
+      "phoneLabel": "Номер телефона", "phonePlaceholder": "+7 (999) 000-0000",
+      "createPasswordLabel": "Пароль", "createPasswordPlaceholder": "Создайте пароль",
+      "confirmPasswordLabel": "Подтвердите пароль", "confirmPasswordPlaceholder": "Повторите пароль",
+      "agreeTerms": "Я согласен с", "termsLink": "Условиями использования",
+      "createAccount": "Создать аккаунт", "haveAccount": "Уже есть аккаунт?",
+      "signInLink": "Войти", "passwordMismatch": "Пароли не совпадают.",
+      "emailExists": "Email уже зарегистрирован.", "invalidCredentials": "Неверный email или пароль.",
+      "socialSoon": "Вход через соцсети скоро!"
+    },
+    "tourDetail": {
+      "home": "Главная", "tours": "Туры", "duration": "Длительность",
+      "groupSize": "Размер группы", "languages": "Языки",
+      "nextDate": "Ближайший выезд", "flexible": "Гибкий",
+      "about": "Об этом туре", "highlights": "Основные моменты",
+      "itinerary": "Маршрут тура", "day": "День",
+      "included": "Что включено", "incTitle": "Включено", "notIncTitle": "Не включено",
+      "perPerson": "за человека", "checkIn": "Дата заезда", "travelersLabel": "Путешественники",
+      "bookTour": "Забронировать тур",
+      "freeCancellation": "Бесплатная отмена за 48 часов до отправления",
+      "yourGuide": "Ваш гид", "relatedTours": "Похожие туры",
+      "viewTour": "Смотреть тур", "notFound": "Тур не найден", "backHome": "На главную"
+    }
+  },
+  "am": {
+    "nav": {
+      "home": "Գլխավոր", "destinations": "Ուղղություններ", "hotels": "Հյուրանոցներ", "tours": "Տուրեր",
+      "deals": "Առաջարկներ", "packages": "Փաթեթներ", "contact": "Կապ",
+      "bookNow": "Ամրագրել", "login": "Մուտք", "logout": "Ելք", "profile": "Իմ Պրոֆիլը"
+    },
+    "hero": {
+      "title": "Գտիր քո Կատարյալ", "titleAccent": "Ուղևորությունը",
+      "subtitle": "Բացահայտե՛ք աշխարհի ապշեցուցիչ ուղղությունները մեր ծրարված ճամփորդական փորձառությամբ",
+      "search": "Որոնել", "from": "Որտեղից", "to": "Ուր", "date": "Ամսաթիվ", "travelers": "Ուղևորներ",
+      "travelerCount": "անձ", "travelersCount": "անձ",
+      "fromPlaceholder": "Ձեր քաղաքը", "toPlaceholder": "Ուղղություն"
+    },
+    "deals": {
+      "badge": "Սահմանափակ Ժամանակ", "title": "Թեժ Առաջարկներ",
+      "subtitle": "Բացառիկ զեղչեր մեր ամենատարածված տուրերի վրա",
+      "hours": "Ժամ", "minutes": "Րոպե", "seconds": "Վայրկյան",
+      "reviews": "կարծիք", "bookNow": "Ամրագրել"
+    },
+    "destinations": {
+      "title": "Հայտնի Ուղղություններ",
+      "subtitle": "Բացահայտե՛ք աշխարհի ամենաապշեցուցիչ վայրերը",
+      "from": "Սկսած", "explore": "Ուսումնասիրել"
+    },
+    "tours": {
+      "title": "Տուրերի Ուսումնասիրություն", "subtitle": "Գտե՛ք ձեր կատարյալ արկածը",
+      "all": "Բոլոր Տուրերը", "cultural": "Մշակութային", "adventure": "Արկածային",
+      "beach": "Լողափ", "nature": "Բնություն", "luxury": "Շքեղ",
+      "days": "օր", "bookNow": "Ամրագրել", "loadMore": "Բեռնել ավելին"
+    },
+    "packages": {
+      "badge": "Ամբողջական Փաթեթներ", "title": "Տուրի Փաթեթներ",
+      "subtitle": "Ամբողջական ճամփորդական փաթեթներ ամեն ինչով ներառված",
+      "bookPackage": "Ամրագրել Փաթեթը", "days": "Օր"
+    },
+    "calculator": {
+      "badge": "Պլանավորե՛ք Բյուջեն", "title": "Բյուջեի Հաշվիչ",
+      "subtitle": "Գնահատե՛ք ձեր երազանքի ճամփորդության արժեքը",
+      "days": "Օրերի Քանակ", "stars": "Հյուրանոցի Աստղեր", "travelers": "Ուղևորներ",
+      "calculate": "Հաշվել", "resultTitle": "Մոտավոր Բյուջե",
+      "accommodation": "Կացարան", "food": "Սնունդ և Ճաշ",
+      "transport": "Տրանսպորտ", "activities": "Ակտիվություններ", "total": "Ընդհանուր Գնահատական",
+      "stars3": "3 Աստղ", "stars4": "4 Աստղ", "stars5": "5 Աստղ"
+    },
+    "reviews": {
+      "title": "Մեր Ուղևորները Ասում Են", "subtitle": "Իրական փորձ իրական ուղևորներից"
+    },
+    "contact": {
+      "title": "Կապվե՛ք Մեզ Հետ", "subtitle": "Պատրա՞ստ եք պլանավորել ձեր երազանքի արձակուրդը",
+      "name": "Անուն Ազգանուն", "phone": "Հեռախոս", "email": "Էլ. Փոստ",
+      "destination": "Ուղղություն", "message": "Հաղորդագրություն", "send": "Ուղարկել Հարցումը"
+    },
+    "newsletter": {
+      "title": "Ստացե՛ք Լավագույն Առաջարկները",
+      "subtitle": "Բաժանորդագրվե՛ք և առաջինը իմացե՛ք հատուկ առաջարկների մասին",
+      "placeholder": "Ձեր էլ. փոստի հասցեն", "subscribe": "Բաժանորդագրվել"
+    },
+    "footer": {
+      "description": "Բացահայտե՛ք աշխարհը մեզ հետ։ Մենք ստեղծում ենք անմոռանալի ճամփորդություններ։",
+      "quickLinks": "Արագ Հղումներ", "information": "Տեղեկություններ", "legal": "Իրավական",
+      "aboutUs": "Մեր Մասին", "faq": "ՀՏՀ", "blog": "Բլոգ",
+      "privacy": "Գաղտնիության Քաղաքականություն", "terms": "Օգտագործման Պայմաններ",
+      "cookies": "Cookies", "copyright": "Բոլոր իրավունքները պաշտպանված են։"
+    },
+    "chat": "Live Chat-ը շուտով կլինի հասանելի!",
+    "alerts": {
+      "searchProcessed": "Որոնումը մշակվում է։ Շնորհակալություն!",
+      "thankYouContact": "Շնորհակալություն! Մենք շուտով կկապվենք ձեզ հետ։",
+      "thankYouSubscribe": "Շնորհակալություն բաժանորդագրվելու համար!",
+      "bookingSuccess": "Ամրագրման հարցումն ուղարկվել է! Մենք շուտով կկապվենք ձեզ հետ։"
+    },
+    "profile": {
+      "bookings": "Իմ Ամրագրումները", "bookingsDesc": "Կառավարե՛ք ձեր ճամփորդական ամրագրումները",
+      "favorites": "Ընտրյալներ", "favoritesDesc": "Ձեր պահպանված տուրերը",
+      "settings": "Կարգավորումներ", "settingsDesc": "Թարմացրե՛ք պրոֆիլի տվյալները",
+      "noBookings": "Դուք դեռ ամրագրում չունեք։ Սկսե՛ք ուսումնասիրել!",
+      "noFavorites": "Դուք դեռ տուրեր չեք պահպանել։ Ուսումնասիրե՛ք մեր տուրերը!",
+      "exploreTours": "Ուսումնասիրել Տուրերը", "browseTours": "Դիտել Տուրերը",
+      "firstName": "Անուն", "lastName": "Ազգանուն",
+      "emailLabel": "Էլ. Փոստ", "phoneLabel": "Հեռախոս",
+      "saveChanges": "Պահպանել Փոփոխությունները", "profileUpdated": "Պրոֆիլը հաջողությամբ թարմացվել է!",
+      "bookingsCount": "Ամրագրում", "countries": "Երկրներ", "reviewsCount": "Կարծիք"
+    },
+    "auth": {
+      "loginTitle": "Մուտք Գործել", "loginSubtitle": "Մուտքագրե՛ք ձեր տվյալները",
+      "emailLabel": "Էլ. Փոստի Հասցե", "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Գաղտնաբառ", "passwordPlaceholder": "Մուտքագրե՛ք գաղտնաբառը",
+      "rememberMe": "Հիշել ինձ", "forgotPassword": "Մոռացե՞լ եք գաղտնաբառը",
+      "signIn": "Մուտք Գործել", "orContinue": "կամ շարունակե՛ք",
+      "noAccount": "Հաշիվ չունե՞ք", "signUp": "Գրանցվել",
+      "registerTitle": "Ստեղծել Հաշիվ", "registerSubtitle": "Լրացրե՛ք ձեր տվյալները",
+      "firstNameLabel": "Անուն", "firstNamePlaceholder": "Արամ",
+      "lastNameLabel": "Ազգանուն", "lastNamePlaceholder": "Հայկ",
+      "phoneLabel": "Հեռախոսի Համար", "phonePlaceholder": "+374 XX XXX XXX",
+      "createPasswordLabel": "Գաղտնաբառ", "createPasswordPlaceholder": "Ստեղծե՛ք գաղտնաբառ",
+      "confirmPasswordLabel": "Հաստատե՛ք Գաղտնաբառը", "confirmPasswordPlaceholder": "Կրկնե՛ք գաղտնաբառը",
+      "agreeTerms": "Համաձայն եմ", "termsLink": "Օգտագործման Պայմաններին",
+      "createAccount": "Ստեղծել Հաշիվ", "haveAccount": "Արդեն հաշիվ ունե՞ք",
+      "signInLink": "Մուտք Գործել", "passwordMismatch": "Գաղտնաբառերը չեն համընկնում։",
+      "emailExists": "Էլ. փոստն արդեն գրանցված է։", "invalidCredentials": "Սխալ էլ. փոստ կամ գաղտնաբառ։",
+      "socialSoon": "Սոցիալական մուտքը շուտով կհայտնվի!"
+    },
+    "tourDetail": {
+      "home": "Գլխավոր", "tours": "Տուրեր", "duration": "Տևողություն",
+      "groupSize": "Խմբի Չափ", "languages": "Լեզուներ",
+      "nextDate": "Հաջորդ Ամսաթիվ", "flexible": "Ճկուն",
+      "about": "Այս Տուրի Մասին", "highlights": "Հիմնական Կետեր",
+      "itinerary": "Տուրի Երթուղի", "day": "Օր",
+      "included": "Ինչ է Ներառված", "incTitle": "Ներառված", "notIncTitle": "Ներառված Չէ",
+      "perPerson": "մեկ անձի համար", "checkIn": "Ժամանման Ամսաթիվ", "travelersLabel": "Ուղևորներ",
+      "bookTour": "Ամրագրել Տուրը",
+      "freeCancellation": "Անվճար չեղարկում մինչև 48 ժամ",
+      "yourGuide": "Ձեր Ուղեկից", "relatedTours": "Նման Տուրեր",
+      "viewTour": "Դիտել Տուրը", "notFound": "Տուրը չի գտնվել", "backHome": "Գնալ Գլխավոր"
+    }
+  }
+}
