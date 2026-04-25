@@ -160,9 +160,9 @@ h1,h2,h3,h4 { font-family:'Playfair Display',serif; line-height:1.25; }
 .search-form { padding:1.5rem; margin-top:.5rem; }
 .form-grid   { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; align-items:end; }
 .form-group  { display:flex; flex-direction:column; gap:.3rem; }
-.form-group label { font-size:.78rem; font-weight:700; color:#5a6b7a; text-transform:uppercase; letter-spacing:.05em; }
-.input-wrap  { position:relative; }
-.input-wrap i { position:absolute; left:.75rem; top:50%; transform:translateY(-50%); color:#9aabb8; font-size:.85rem; pointer-events:none; }
+.form-group label { font-size:.78rem; padding-left: 30px; font-weight:700; color:#5a6b7a; text-transform:uppercase; letter-spacing:.05em; }
+.input-wrap  { position:relative; padding-left: 25px;}
+.input-wrap i { position:absolute; left: 0px; top: 50%; transform:translateY(-50%); color:#9aabb8; font-size: 18px; pointer-events:none; }
 .input-wrap input,
 .input-wrap select { width:100%; padding:.65rem .75rem .65rem 2.2rem; border:1.5px solid #d6dfe6; border-radius:.55rem; background:#fff; color:var(--dark); font-size:.9rem; transition:.25s; }
 .input-wrap input:focus,
